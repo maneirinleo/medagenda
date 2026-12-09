@@ -50,7 +50,7 @@ public class Appointment
             Id = Guid.NewGuid(),
             PatientId = patientId,
             DoctorId = doctorId,
-            StartsAt = startsAt,
+            StartsAt = startsAt.ToUniversalTime(),
             Duration = duration,
             Status = AppointmentStatus.Scheduled
         };
