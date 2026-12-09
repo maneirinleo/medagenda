@@ -5,6 +5,7 @@
     <Project Path="src/MedAgenda.Infrastructure/MedAgenda.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/MedAgenda.IntegrationTests/MedAgenda.IntegrationTests.csproj" />
     <Project Path="tests/MedAgenda.UnitTests/MedAgenda.UnitTests.csproj" />
   </Folder>
 </Solution>
