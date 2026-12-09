@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/MedAgenda.Api/MedAgenda.Api.csproj" />
     <Project Path="src/MedAgenda.Domain/MedAgenda.Domain.csproj" />
+    <Project Path="src/MedAgenda.Infrastructure/MedAgenda.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MedAgenda.UnitTests/MedAgenda.UnitTests.csproj" />
