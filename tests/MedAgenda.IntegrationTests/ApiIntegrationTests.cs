@@ -66,6 +66,14 @@ public class ApiIntegrationTests : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal("Healthy", await response.Content.ReadAsStringAsync());
     }
+    [Fact]
+    public async Task Version_ReturnsApplicationName()
+    {
+        var response = await _client.GetAsync("/version");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("MedAgenda API", await response.Content.ReadAsStringAsync());
+    }
 
     [Fact]
     public async Task CreatePatient_WithValidData_ReturnsCreated()
