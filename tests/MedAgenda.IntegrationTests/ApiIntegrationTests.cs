@@ -59,6 +59,15 @@ public class ApiIntegrationTests : IClassFixture<ApiFactory>
     // ---------- Testes ----------
 
     [Fact]
+    public async Task Stats_ReturnsAppointmentCounters()
+    {
+        var response = await _client.GetAsync("/api/appointments/stats");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("scheduled", await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
     public async Task Health_WithDatabaseUp_ReturnsHealthy()
     {
         var response = await _client.GetAsync("/health");
