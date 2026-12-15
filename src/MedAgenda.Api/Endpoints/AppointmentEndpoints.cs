@@ -38,6 +38,15 @@ public static class AppointmentEndpoints
                 ? Results.Ok(appointment)
                 : Results.NotFound());
 
+        group.MapGet("/stats", async (MedAgendaDbContext db, CancellationToken ct) =>
+        {
+            var scheduled = await db.Appointments.CountAsync(a => a.Status == AppointmentStatus.Scheduled, ct);
+            var completed = await db.Appointments.CountAsync(a => a.Status == AppointmentStatus.Completed, ct);
+            var cancelled = await db.Appointments.CountAsync(a => a.Status == AppointmentStatus.Cancelled, ct);
+
+            return Results.Ok(new { total = scheduled + completed + cancelled, scheduled, completed, cancelled });
+        });
+
         group.MapPatch("/{id:guid}/cancel", async (Guid id, CancelAppointmentRequest request, AppointmentService service, CancellationToken ct) =>
             Results.Ok(await service.CancelAsync(id, request.Reason, ct)));
 
