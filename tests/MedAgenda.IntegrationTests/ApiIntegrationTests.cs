@@ -130,7 +130,14 @@ public class ApiIntegrationTests : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);
     }
+    [Fact]
+    public async Task Stats_ReturnsAppointmentCounters()
+    {
+        var response = await _client.GetAsync("/api/appointments/stats");
 
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("scheduled", await response.Content.ReadAsStringAsync());
+    }
     [Fact]
     public async Task Schedule_OnWeekend_ReturnsUnprocessableEntity()
     {
