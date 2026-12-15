@@ -13,7 +13,7 @@ public class Appointment
     public static readonly TimeSpan ClosingTime = TimeSpan.FromHours(18);
     public static readonly TimeSpan MinDuration = TimeSpan.FromMinutes(15);
     public static readonly TimeSpan MaxDuration = TimeSpan.FromHours(2);
-    public static readonly TimeSpan MinCancellationNotice = TimeSpan.FromMinutes(30);
+    public static readonly TimeSpan MinCancellationNotice = TimeSpan.FromHours(2);
 
     public Guid Id { get; private set; }
     public Guid PatientId { get; private set; }
