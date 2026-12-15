@@ -63,7 +63,12 @@ if (app.Configuration.GetValue("DOCS_ENABLED", true))
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
-
+// Rastreabilidade: versão e commit da imagem em execução (preenchidos pelo pipeline)
+var appVersion = app.Configuration["APP_VERSION"] ?? "dev";
+var gitSha = app.Configuration["GIT_SHA"] ?? "unknown";
+app.MapGet("/version", () => Results.Ok(new { name = "MedAgenda API", version = appVersion, gitSha }))
+    .WithTags("Operação");
+    
 // Observabilidade: /health/live = processo vivo; /health = vivo + banco de dados
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
 app.MapHealthChecks("/health");
