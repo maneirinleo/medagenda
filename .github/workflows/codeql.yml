@@ -1,0 +1,30 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1" # toda segunda-feira
+
+jobs:
+  analyze:
+    name: Análise estática (CodeQL)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # necessário para publicar os alertas na aba Security
+
+    steps:
+      - name: Obter o código (checkout)
+        uses: actions/checkout@v4
+
+      - name: Inicializar o CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: csharp
+          build-mode: none
+
+      - name: Executar a análise
+        uses: github/codeql-action/analyze@v3

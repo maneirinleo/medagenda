@@ -1,0 +1,54 @@
+name: Segurança
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 7 * * 1" # toda segunda-feira
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-scan:
+    name: Dependências vulneráveis
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter o código (checkout)
+        uses: actions/checkout@v4
+
+      - name: Preparar o ambiente (.NET, versão do global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Verificar pacotes NuGet vulneráveis (diretos e transitivos)
+        run: |
+          dotnet restore
+          dotnet list package --vulnerable --include-transitive 2>&1 | tee vulnerabilities.txt
+          if grep -q "has the following vulnerable packages" vulnerabilities.txt; then
+            echo "::error::Dependências vulneráveis encontradas"
+            exit 1
+          fi
+
+  image-scan:
+    name: Vulnerabilidades na imagem Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter o código (checkout)
+        uses: actions/checkout@v4
+
+      - name: Construir a imagem para análise
+        run: docker build -t medagenda-api:scan .
+
+      - name: Escanear a imagem com Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: medagenda-api:scan
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
