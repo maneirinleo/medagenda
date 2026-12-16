@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Obter o código (checkout)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Preparar o ambiente (.NET, versão do global.json)
         uses: actions/setup-dotnet@v4
@@ -40,7 +40,7 @@ jobs:
 
     steps:
       - name: Obter o código (checkout)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Construir a imagem para análise
         run: docker build -t medagenda-api:scan .
