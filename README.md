@@ -196,15 +196,9 @@ Ambiente **reproduzível**: `docker compose up -d --wait` produz o mesmo resulta
 
 | Evidência | Link |
 |---|---|
-<<<<<<< HEAD
-| Execução **com falha** (teste quebrado de propósito) |  |
-| Execução **bem-sucedida** (após a correção) |  |
-| Pull Request da falha controlada |  |
-=======
 | Execução **com falha** (teste quebrado de propósito) | https://github.com/maneirinleo/medagenda/actions/runs/49540256440 |
 | Execução **bem-sucedida** (após a correção) | https://github.com/maneirinleo/medagenda/actions/runs/49541287232 |
 | Pull Request da falha controlada | https://github.com/maneirinleo/medagenda/pull/6 |
->>>>>>> 027fead48eb818c7b10d5ef923057600e1d50851
 | Todas as execuções | https://github.com/maneirinleo/medagenda/actions |
 | Pull Requests | https://github.com/maneirinleo/medagenda/pulls?q=is%3Apr |
 | Imagem no GHCR | https://github.com/maneirinleo/medagenda/pkgs/container/medagenda |
