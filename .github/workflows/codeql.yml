@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Obter o código (checkout)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Inicializar o CodeQL
         uses: github/codeql-action/init@v3

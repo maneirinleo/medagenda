@@ -42,7 +42,7 @@ jobs:
 
     steps:
       - name: Obter o código (checkout)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Preparar o ambiente (.NET, versão do global.json)
         uses: actions/setup-dotnet@v4
@@ -93,7 +93,7 @@ jobs:
 
     steps:
       - name: Obter o código (checkout)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Definir nome e versão da imagem
         id: vars
@@ -151,7 +151,7 @@ jobs:
 
     steps:
       - name: Obter o código (checkout)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Definir imagem e versão a implantar
         run: |
