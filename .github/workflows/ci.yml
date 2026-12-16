@@ -106,7 +106,7 @@ jobs:
           fi
 
       - name: Preparar o Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Login no GHCR
         if: github.event_name == 'push'
